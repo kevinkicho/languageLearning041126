@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Dev server listens on `http://localhost:64036` (auto-killed on restart via
+Dev server listens on `http://localhost:47294` (auto-killed on restart via
 the `predev` script).
 
 ## Quick start (vanilla JS root — legacy)
@@ -90,7 +90,7 @@ From `polyglot/`:
 
 | Command | Purpose |
 | ------- | ------- |
-| `npm run dev` | Start Vite dev server (port 64036) |
+| `npm run dev` | Start Vite dev server (port 47294) |
 | `npm run build` | Production build into `polyglot/dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |

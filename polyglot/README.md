@@ -62,7 +62,7 @@ npm install
 npm run dev
 ```
 
-The dev server runs on `http://localhost:64036`.
+The dev server runs on `http://localhost:47294`.
 
 ### AI Setup
 

@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "npx kill-port 64036",
+    "predev": "npx kill-port 47294",
     "dev": "vite --force",
     "build": "vite build",
     "lint": "eslint .",

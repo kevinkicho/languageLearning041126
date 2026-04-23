@@ -131,7 +131,7 @@ mobile) hasn't been traced end-to-end with a keyboard or screen reader.
 
 ## Things that are NOT limitations (despite looking like they might be)
 
-- **The 64036 port choice** — it's arbitrary but deliberate; `predev` kills
+- **The 47294 port choice** — it's arbitrary but deliberate; `predev` kills
   any existing process on it so restarts are clean.
 - **No `.env.example` at the repo root** — the root vanilla app has no env
   vars; all config lives in `polyglot/.env.example`.

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PolyGlot</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>P</text></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<!-- Nuke service workers and caches on every dev load -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(r => r.unregister());
+  });
+}
+if ('caches' in window) {
+  caches.keys().then(names => {
+    names.forEach(name => caches.delete(name));
+  });
+}
+</script>
+
+<!-- Mobile top bar -->
+<div class="mobile-bar">
+  <div style="font-weight:800;font-size:1rem;background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent">PolyGlot</div>
+  <button class="hamburger" onclick="toggleSb()"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+</div>
+<div class="overlay" id="ov" onclick="toggleSb()"></div>
+
+<!-- CJK Tooltip -->
+<div id="tt"></div>
+
+<!-- App shell -->
+<div class="app">
+<aside class="sidebar" id="sb">
+  <div class="sidebar-logo">PolyGlot</div>
+  <div class="sidebar-nav">
+    <button class="nav-item active" data-nav="dashboard" onclick="go('dashboard')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      <span class="nav-text">Dashboard</span>
+    </button>
+    <button class="nav-item" data-nav="learn" onclick="go('learn')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span class="nav-text">Learn</span>
+      <span class="nav-badge" id="learnB"></span>
+    </button>
+    <button class="nav-item" data-nav="review" onclick="go('review')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      <span class="nav-text">Review</span>
+      <span class="nav-badge" id="revB"></span>
+    </button>
+    <button class="nav-item" data-nav="quiz" onclick="go('quiz')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      <span class="nav-text">Quiz</span>
+    </button>
+    <button class="nav-item" data-nav="explore" onclick="go('explore')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <span class="nav-text">Explore</span>
+    </button>
+    <button class="nav-item" data-nav="dict" onclick="go('dict')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="nav-text">Characters</span>
+    </button>
+  </div>
+  <div class="sidebar-footer"><button onclick="go('settings')">Settings</button></div>
+</aside>
+
+<div class="content">
+  <div id="sec-dashboard" class="section active"></div>
+  <div id="sec-learn" class="section"></div>
+  <div id="sec-review" class="section"></div>
+  <div id="sec-quiz" class="section"></div>
+  <div id="sec-explore" class="section"></div>
+  <div id="sec-dict" class="section"></div>
+  <div id="sec-settings" class="section"></div>
+</div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
